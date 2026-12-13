@@ -7,7 +7,7 @@ const uint8_t LED_PIN_INTERNAL = 13;
 const uint64_t PERIOD = 1000;
 
 // prototypes
-void action();
+void tickerHandler();
 
 // obj
 Ticker myTicker;
@@ -16,7 +16,7 @@ Ticker myTicker;
 volatile bool isGo=false;
 
 //******** */
-void action()
+void tickerHandler()
 {
   if(isGo==false)
   {
@@ -37,7 +37,7 @@ void setup()
   digitalWrite(LED_PIN_INTERNAL, 0);
 
   // ticker config
-  myTicker.attach_ms(PERIOD, action);
+  myTicker.attach_ms(PERIOD, tickerHandler);
 }
 //******* */
 void loop()
