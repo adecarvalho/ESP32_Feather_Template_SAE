@@ -13,12 +13,15 @@ void action();
 Ticker myTicker;
 
 // var
+volatile bool isGo=false;
 
 //******** */
 void action()
 {
-  Serial.println("ESP action");
-  //
+  if(isGo==false)
+  {
+    isGo=true;
+  }
 }
 //******** */
 void setup()
@@ -39,4 +42,9 @@ void setup()
 //******* */
 void loop()
 {
+  if(isGo==true)
+  {
+    Serial.println("ESP action");
+    isGo=false;
+  }
 }
